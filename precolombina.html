@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Literatura Precolombina y el Descubrimiento de América</title>
+    <style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+    body{
+        background: linear-gradient(135deg, #dbeafe 0%, #e9d5ff 100%);
+        color: #334155;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+    }
+    .container{
+        max-width: 600px;
+        padding: 2rem;
+        animation: fadeIn 1.2s ease-out;
+    }
+    /* Animación de entrada */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    /* Título */
+    h1 {
+        font-size: 2.8rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 1px;
+    }
+    /* Texto */
+     p {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+    }
+    /* Cargador */
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.5);
+        border-top-color: #f9a8d4;
+        border-radius: 50%;
+        margin: 0 auto 2rem auto;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        to {
+        transform: rotate(360deg);
+        }
+    }
+    /* Botón */
+    .btn-enter {
+        display: inline-block;
+        padding: 0.9rem 2.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #334155;
+        background-color: #a7f3d0;
+        border: none;
+        border-radius: 50px;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 10px 25px -5px rgba(167, 243, 208, 0.5);
+        transition: all 0.3s ease;
+    }
+    .btn-enter:hover {
+        background-color: #bbf7d0;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px -5px rgba(167, 243, 208, 0.6);
+    }
+    .btn-enter:active {
+        transform: translateY(0);
+    }
+    /* Transición */
+     body.fade-out {
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cargador animado -->
+        <div class="loader"></div>
+        <h1>
+            Literatura Precolombina
+        </h1>
+        <p>
+            Descubre la riqueza de la literatura de los pueblos originarios de América y conoce cómo el descubrimiento transformó su historia y cultura.
+        </p>
+        <!-- Botón que lleva al Index -->
+        <a href="index.html"
+           class="btn-enter"
+           id="enterBtn">
+            Explorar el tema
+        </a>
+    </div>
+    <script>
+        const enterBtn = document.getElementById("enterBtn");
+        enterBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            const targetUrl = this.getAttribute("href");
+            document.body.classList.add("fade-out");
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 600);
+        });
+    </script>
+</body>
+</html>
